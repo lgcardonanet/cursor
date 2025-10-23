@@ -1,0 +1,63 @@
+@page "/"
+
+<PageTitle>Inicio - Blazor con .NET 9</PageTitle>
+
+<div class="hero">
+    <h1>¡Bienvenido a Blazor con .NET 9!</h1>
+    <p class="lead">Esta aplicación demuestra el soporte completo de Blazor en .NET 9</p>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>🚀 .NET 9</h3>
+        <p>La última versión de .NET con mejoras de rendimiento y nuevas características</p>
+    </div>
+    
+    <div class="feature-card">
+        <h3>⚡ Blazor WebAssembly</h3>
+        <p>Desarrollo de aplicaciones web interactivas con C# en el navegador</p>
+    </div>
+    
+    <div class="feature-card">
+        <h3>🎨 Componentes Modernos</h3>
+        <p>Interfaz de usuario moderna y responsiva con CSS y componentes reutilizables</p>
+    </div>
+</div>
+
+<div class="demo-section">
+    <h2>Demostración Interactiva</h2>
+    <div class="counter-demo">
+        <p>Contador: <strong>@currentCount</strong></p>
+        <button class="btn btn-primary" @onclick="IncrementCount">Incrementar</button>
+        <button class="btn btn-secondary" @onclick="ResetCount">Reiniciar</button>
+    </div>
+    
+    <div class="message-demo">
+        <h3>Mensaje Personalizado</h3>
+        <input @bind="userName" placeholder="Ingresa tu nombre" class="form-input" />
+        <p>@GetGreeting()</p>
+    </div>
+</div>
+
+@code {
+    private int currentCount = 0;
+    private string userName = "";
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+
+    private void ResetCount()
+    {
+        currentCount = 0;
+    }
+
+    private string GetGreeting()
+    {
+        if (string.IsNullOrEmpty(userName))
+            return "¡Hola! Ingresa tu nombre arriba.";
+        
+        return $"¡Hola, {userName}! Bienvenido a Blazor con .NET 9.";
+    }
+}
